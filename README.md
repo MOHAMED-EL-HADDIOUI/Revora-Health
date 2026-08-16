@@ -2,7 +2,30 @@
   <a href="#-quick-start">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="client/public/logo-full-dark.svg">
-      <img src="client/public/logo-full.svg" alt="Revora Health" width="460">
+      <img width="760" height="200" alt="logo-full" src="https://github.com/user-attachments/assets/c0680e86-9780-44b5-b354-5878560a5063" /><svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200" role="img" aria-label="Revora Health">
+  <defs>
+    <linearGradient id="revora-lockup-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c4a7c"/>
+      <stop offset=".55" stop-color="#102e52"/>
+      <stop offset="1" stop-color="#0c2340"/>
+    </linearGradient>
+    <linearGradient id="revora-lockup-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ac1b1"/>
+      <stop offset="1" stop-color="#1b7b79"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(30 30)">
+    <rect width="140" height="140" rx="32" fill="url(#revora-lockup-bg)"/>
+    <g transform="rotate(45 70 70)">
+      <rect x="37.5" y="37.5" width="65" height="65" rx="16" fill="none" stroke="#ffffff" stroke-width="8.5"/>
+      <rect x="57.5" y="57.5" width="25" height="25" rx="7" fill="url(#revora-lockup-teal)"/>
+    </g>
+  </g>
+  <text x="200" y="113" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#10233e">Revora</text>
+  <text x="200" y="152" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="7" fill="#52708f">HEALTH</text>
+</svg>
+
+
     </picture>
   </a>
 </p>
