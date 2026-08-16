@@ -1,0 +1,21 @@
+packages:
+  - "."
+
+# Durcissement supply chain (semgrep pnpm rules) :
+# - minimumReleaseAge: 10080  -> refuse les paquets publiés depuis moins de 7 jours (pnpm >= 10.21)
+# - trustPolicy: no-downgrade -> interdit de repasser une version déjà résolue à une plus ancienne (pnpm >= 10.21)
+# - blockExoticSubdeps: true  -> bloque les sous-dépendances hors registry npm (git/tarball, pnpm >= 10.26)
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+
+overrides:
+  "tailwindcss>nanoid": "3.3.7"
+  "lodash": "^4.18.0"
+  "lodash-es": "^4.18.0"
+  "fast-xml-parser": "^5.5.6"
+  "follow-redirects": "^1.16.0"
+  "form-data": "^4.0.6"
+  "path-to-regexp": "^0.1.13"
+patchedDependencies:
+  "wouter@3.7.1": "patches/wouter@3.7.1.patch"

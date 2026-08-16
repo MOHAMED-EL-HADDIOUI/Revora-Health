@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: #f7f9fc; }
+body { margin: 0; min-width: 320px; font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.container { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+.filter-pill { border: 1px solid #d7e3eb; background: white; color: #5b768e; border-radius: 999px; padding: 0.45rem 0.8rem; font-size: 0.75rem; font-weight: 600; transition: 150ms ease; }
+.filter-pill:hover { border-color: #94b7cd; }
+.filter-active { background: #102e52; border-color: #102e52; color: white; }
+.field { width: 100%; border: 1px solid #d3e0e9; background: #fbfdff; border-radius: 0.55rem; padding: 0.65rem 0.75rem; font-size: 0.875rem; color: #274b69; outline: none; transition: 150ms ease; }
+.field:focus { border-color: #6190af; box-shadow: 0 0 0 3px #e1f0f5; }
+@media (prefers-reduced-motion: no-preference) { button { transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); } }
+
+/* Revora dark theme: overrides the product's deliberately specific clinical palette. */
+html.dark { background: #0b1422; color-scheme: dark; }
+html.dark body { background: #0b1422; color: #e6f1f8; }
+html.dark [class~="bg-[#f7f9fc]"],
+html.dark [class~="bg-[#f7f9fc]/90"] { background-color: #0b1422 !important; }
+html.dark [class~="bg-white"] { background-color: #142338 !important; }
+html.dark [class~="bg-[#f6f9fb]"] { background-color: #192b40 !important; }
+html.dark [class~="bg-[#fbfdff]"] { background-color: #17283d !important; }
+html.dark [class~="bg-[#f8fbfd]"],
+html.dark [class~="bg-[#f9fbfd]"] { background-color: #182a3e !important; }
+html.dark [class~="bg-[#edf4f8]"],
+html.dark [class~="bg-[#eff4f7]"],
+html.dark [class~="bg-[#edf3f6]"] { background-color: #20364a !important; }
+html.dark [class~="bg-[#e8f4f2]"],
+html.dark [class~="bg-[#eaf6f3]"] { background-color: #173b3d !important; }
+html.dark [class~="bg-[#e4f5f0]"],
+html.dark [class~="bg-[#e6f5f0]"] { background-color: #184946 !important; }
+html.dark [class~="border-[#dce6ee]"],
+html.dark [class~="border-[#dce7ee]"],
+html.dark [class~="border-[#d9e6ee]"],
+html.dark [class~="border-[#d8e3ed]"],
+html.dark [class~="border-[#dde7ef]"],
+html.dark [class~="border-[#dfe8ef]"],
+html.dark [class~="border-[#dde8ef]"],
+html.dark [class~="border-[#d9e4ec]"],
+html.dark [class~="border-[#c9d6e3]"],
+html.dark [class~="border-[#c9d8e3]"],
+html.dark [class~="border-[#e7eef3]"],
+html.dark [class~="border-[#e8eef3]"],
+html.dark [class~="border-[#e9eff4]"],
+html.dark [class~="border-[#edf1f5]"] { border-color: #30465e !important; }
+html.dark [class~="text-[#10233e]"],
+html.dark [class~="text-[#15314e]"],
+html.dark [class~="text-[#16334f]"],
+html.dark [class~="text-[#274b69]"],
+html.dark [class~="text-[#284560]"],
+html.dark [class~="text-[#29445c]"],
+html.dark [class~="text-[#304f69]"],
+html.dark [class~="text-[#334e68]"],
+html.dark [class~="text-[#36516a]"] { color: #edf5fb !important; }
+html.dark [class~="text-[#52677f]"],
+html.dark [class~="text-[#52708c]"],
+html.dark [class~="text-[#52708f]"],
+html.dark [class~="text-[#557188]"],
+html.dark [class~="text-[#557289]"],
+html.dark [class~="text-[#58738c]"],
+html.dark [class~="text-[#5e7a92]"],
+html.dark [class~="text-[#60758a]"],
+html.dark [class~="text-[#60778d]"],
+html.dark [class~="text-[#647f96]"],
+html.dark [class~="text-[#667f95]"],
+html.dark [class~="text-[#6a849b]"],
+html.dark [class~="text-[#6b8298]"],
+html.dark [class~="text-[#6d859a]"],
+html.dark [class~="text-[#71859a]"],
+html.dark [class~="text-[#71899e]"],
+html.dark [class~="text-[#7891a4]"],
+html.dark [class~="text-[#7c93a5]"] { color: #b9cddd !important; }
+html.dark .filter-pill { border-color: #38536b; background: #172a40; color: #c9d9e8; }
+html.dark .filter-pill:hover { border-color: #6a8ca8; }
+html.dark .filter-active { background: #2e7490; border-color: #2e7490; color: #fff; }
+html.dark .field { border-color: #39546d; background: #15273a; color: #eaf4fb; }
+html.dark .field:focus { border-color: #58a7ac; box-shadow: 0 0 0 3px rgb(27 123 121 / 24%); }

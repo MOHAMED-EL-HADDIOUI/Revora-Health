@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1786799182238,
+      "tag": "0000_friendly_emma_frost",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1786799401260,
+      "tag": "0001_real_eternals",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1786805903771,
+      "tag": "0002_bizarre_cloak",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1786806907996,
+      "tag": "0003_colossal_ezekiel",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1786808281305,
+      "tag": "0004_strong_brother_voodoo",
+      "breakpoints": true
+    }
+  ]
+}
