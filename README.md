@@ -1,7 +1,6 @@
 <p align="center">
-  <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="client/public/logo-full-dark.svg">
-      <img width="760" height="200" alt="logo-full" src="https://github.com/user-attachments/assets/c0680e86-9780-44b5-b354-5878560a5063" /><svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200" role="img" aria-label="Revora Health">
+<img width="760" height="200" alt="logo-full" src="https://github.com/user-attachments/assets/15c8cf2d-facb-4bfe-8cd3-08c1b7093e2b" />
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200" role="img" aria-label="Revora Health">
   <defs>
     <linearGradient id="revora-lockup-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1c4a7c"/>
@@ -23,6 +22,7 @@
   <text x="200" y="113" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#10233e">Revora</text>
   <text x="200" y="152" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="7" fill="#52708f">HEALTH</text>
 </svg>
+
 </p>
 
 <p align="center">
