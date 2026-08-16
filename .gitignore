@@ -17,6 +17,9 @@ build/
 # Claude Code local config — contains API tokens, never commit
 .claude/
 
+claude.md
+agent.md
+
 # IDE and editor files
 .vscode/
 .idea/
