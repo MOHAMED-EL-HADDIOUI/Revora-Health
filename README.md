@@ -19,8 +19,6 @@
       <rect x="57.5" y="57.5" width="25" height="25" rx="7" fill="url(#revora-lockup-teal)"/>
     </g>
   </g>
-  <text x="200" y="113" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#10233e">Revora</text>
-  <text x="200" y="152" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="7" fill="#52708f">HEALTH</text>
 </svg>
 
 </p>
