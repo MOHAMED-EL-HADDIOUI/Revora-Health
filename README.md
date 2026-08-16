@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="#-démarrage-rapide">
+  <a href="#-quick-start">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="client/public/logo-full-dark.svg">
       <img src="client/public/logo-full.svg" alt="Revora Health" width="460">
@@ -8,14 +8,14 @@
 </p>
 
 <p align="center">
-  <strong>La tour de contrôle des refus de prise en charge et des autorisations préalables.</strong><br>
-  Un cockpit unique pour les équipes de facturation et de révision clinique — dossiers, échéances, documents, IA d'aide à la préparation et piste d'audit complète.
+  <strong>The control tower for claim denials and prior authorizations.</strong><br>
+  A single cockpit for billing and clinical review teams — cases, deadlines, documents, AI-assisted preparation, and a complete audit trail.
 </p>
 
 <p align="center">
-  <img alt="Statut" src="https://img.shields.io/badge/statut-prototype%20démo-1b7b79">
-  <img alt="IA" src="https://img.shields.io/badge/IA-mock%C3%A9e%20localement-102e52">
-  <img alt="Soumissions" src="https://img.shields.io/badge/soumissions-SIMULATION-52708f">
+  <img alt="Status" src="https://img.shields.io/badge/status-demo%20prototype-1b7b79">
+  <img alt="AI" src="https://img.shields.io/badge/AI-locally%20mocked-102e52">
+  <img alt="Submissions" src="https://img.shields.io/badge/submissions-SIMULATION-52708f">
   <img alt="Interface" src="https://img.shields.io/badge/interface-fr%20·%20en%20·%20es-5ac1b1">
   <img alt="pnpm" src="https://img.shields.io/badge/pnpm-10.34.5-17446f">
   <img alt="CI" src="https://img.shields.io/badge/CI-check%20·%20test%20·%20build-0c2340">
@@ -23,115 +23,115 @@
 
 ---
 
-## ✨ Le produit
+## ✨ The product
 
-Revora Health centralise ce qui, aujourd'hui, se perd entre boîtes mail, tableurs et fax : les **refus de remboursement** et les **autorisations préalables**. Chaque dossier suit un cycle de vie strict, chaque action laisse une trace, chaque échéance est visible avant d'être dépassée.
+Revora Health centralizes what today gets lost between inboxes, spreadsheets, and fax machines: **claim denials** and **prior authorizations**. Every case follows a strict lifecycle, every action leaves a trace, and every deadline is visible before it is missed.
 
-| Domaine | Ce que livre Revora | Garde-fou principal |
+| Domain | What Revora delivers | Key safeguard |
 |---|---|---|
-| 🔐 **Accès** | Utilisateur authentifié, organisations, memberships et rôles | L'organisation active est résolue **côté serveur** avant chaque procédure protégée |
-| 📁 **Dossiers** | Refus, autorisations, 15 états, échéances et tâches | Toutes les transitions passent par un **graphe métier** validé (`assertCaseTransition`) |
-| 📄 **Documents** | Validation MIME/taille, stockage objet, accès temporaire | Clés préfixées par organisation, accès journalisés, aucune clé en clair en base |
-| 🤖 **IA** | Classification, extraction, analyse, preuve manquante, brouillon, règle, synthèse | **Mock exclusif** — sorties Zod, `sources` et `warnings` obligatoires, provenance horodatée |
-| 📨 **Appels** | Historique de versions, approbation, soumission | La soumission exige un brouillon stocké au statut `approved` + clé d'idempotence |
-| 🧾 **Audit** | Accès, transitions, approbations, soumissions | Écriture append-only dans `auditLogs`, isolée par organisation |
-| 🌍 **Internationalisation** | Français, anglais, espagnol, formats localisés, overrides éditoriaux | Fuseau IANA par organisation, paramètre `?lang=`, permissions d'administration |
+| 🔐 **Access** | Authenticated user, organizations, memberships, and roles | The active organization is resolved **server-side** before every protected procedure |
+| 📁 **Cases** | Denials, authorizations, 15 statuses, deadlines, and tasks | All transitions go through a validated **state graph** (`assertCaseTransition`) |
+| 📄 **Documents** | MIME/size validation, object storage, temporary access | Org-prefixed keys, logged access, no keys stored in clear text in the database |
+| 🤖 **AI** | Classification, extraction, analysis, missing evidence, drafting, rules, summaries | **Mock only** — Zod-validated outputs with mandatory `sources` and `warnings`, timestamped provenance |
+| 📨 **Appeals** | Version history, approval, submission | Submission requires a stored draft with `approved` status + an idempotency key |
+| 🧾 **Audit** | Access, transitions, approvals, submissions | Append-only writes to `auditLogs`, isolated per organization |
+| 🌍 **Internationalization** | French, English, Spanish, localized formats, editorial overrides | IANA timezone per organization, `?lang=` parameter, admin permissions |
 
-> ⏳ Les indicateurs d'échéance (`overdue`, `urgent ≤ 24 h`, `due_soon ≤ 7 j`) et les escalades sont calculés dans le domaine. `tasks.evaluateEscalations` **propose** des rappels — le MVP n'exécute jamais d'action automatique.
+> ⏳ Deadline indicators (`overdue`, `urgent ≤ 24 h`, `due_soon ≤ 7 d`) and escalations are computed in the domain layer. `tasks.evaluateEscalations` **proposes** reminders — the MVP never executes automatic actions.
 
-## ⚠️ Périmètre de simulation
+## ⚠️ Simulation scope
 
-> **Ce projet est un prototype de démonstration.** Aucun fournisseur d'IA, payeur, EHR, EDI ou réseau de soumission réel n'est appelé. Toute soumission est libellée **SIMULATION** dans l'interface et côté serveur ; les dossiers, règles et tâches du tableau de bord sont des données synthétiques qui ne représentent aucune personne, aucun payeur ni aucune prestation réelle.
+> **This project is a demonstration prototype.** No real AI provider, payer, EHR, EDI, or submission network is called. Every submission is labeled **SIMULATION** in the UI and server-side; the dashboard cases, rules, and tasks are synthetic data representing no real person, payer, or service.
 
-## 🚀 Démarrage rapide
+## 🚀 Quick start
 
-Prérequis : **Node.js ≥ 20** et **pnpm** (le champ `packageManager` fixe la version `10.34.5`).
+Prerequisites: **Node.js ≥ 20** and **pnpm** (the `packageManager` field pins version `10.34.5`).
 
 ```bash
-pnpm install     # installe les dépendances (le patch wouter et les overrides s'appliquent)
-pnpm dev         # serveur Express + Vite, scan de port depuis 3000
+pnpm install     # installs dependencies (wouter patch and overrides apply)
+pnpm dev         # Express + Vite server, port scan from 3000
 ```
 
-Ouvrez ensuite l'application à la racine. En production :
+Then open the application at the root. In production:
 
 ```bash
-pnpm build       # bundle client (Vite) + serveur (esbuild)
+pnpm build       # client bundle (Vite) + server bundle (esbuild)
 pnpm start       # NODE_ENV=production node dist/index.js
 ```
 
-| Commande | Effet |
+| Command | Effect |
 |---|---|
-| `pnpm check` | Vérification TypeScript (`tsc --noEmit`) |
-| `pnpm test` | Suite Vitest — domaine, escalades, mock IA, i18n |
-| `pnpm check:i18n` | Parité des catalogues `fr`/`en` et clés utilisées côté client |
-| `pnpm format` | Prettier sur l'ensemble du dépôt |
-| `pnpm db:push` | Génère et applique les migrations Drizzle (requiert `DATABASE_URL`) |
+| `pnpm check` | TypeScript check (`tsc --noEmit`) |
+| `pnpm test` | Vitest suite — domain, escalations, AI mock, i18n |
+| `pnpm check:i18n` | `fr`/`en` catalog parity and client-side keys in use |
+| `pnpm format` | Prettier across the whole repo |
+| `pnpm db:push` | Generates and applies Drizzle migrations (requires `DATABASE_URL`) |
 
-> 💡 Sans `DATABASE_URL`, l'application démarre quand même : les lectures s'appuient sur les données de démonstration, les écritures nécessitent un MySQL réel.
+> 💡 Without `DATABASE_URL`, the app still starts: reads rely on demo data, while writes require a real MySQL instance.
 
 ## 🧱 Architecture
 
-**Un seul processus, deux applications.** Express sert le client (middleware Vite en dev, `dist/public` en prod) et monte l'API tRPC sur `/api/trpc`.
+**One process, two applications.** Express serves the client (Vite middleware in dev, `dist/public` in prod) and mounts the tRPC API at `/api/trpc`.
 
 ```mermaid
 flowchart LR
-  C[Client React 19 · tRPC · Tailwind] -->|/api/trpc| R[Routeurs tRPC<br/>system · auth · revora]
-  R -->|membership + permission + Zod + audit| S[Services<br/>aiProvider mock · realtime SSE · documentAccess]
+  C[Client React 19 · tRPC · Tailwind] -->|/api/trpc| R[tRPC routers<br/>system · auth · revora]
+  R -->|membership + permission + Zod + audit| S[Services<br/>mock aiProvider · realtime SSE · documentAccess]
   S --> D[(MySQL · Drizzle)]
-  S --> O[(Stockage objet<br/>URLs présignées)]
+  S --> O[(Object storage<br/>presigned URLs)]
 ```
 
-Quelques invariants qui structurent le code :
+A few invariants that structure the code:
 
-- **Multi-tenant partout** — chaque procédure passe par `requireOrganization(userId, orgId, permission)` ; toute requête en base filtre par `organizationId`.
-- **Machine à états** — les 15 statuts d'un dossier et leurs transitions légales vivent dans `server/domain.ts` ; aucune transition ne contourne le graphe.
-- **Chaîne d'approbation** — un appel ne part en (simulation de) soumission qu'après un brouillon versionné, approuvé via la permission `case:approve`, avec clé d'idempotence UUID.
-- **IA branchable** — les routeurs appellent le singleton `ai` (`server/services/aiProvider.ts`), jamais le mock directement ; un futur fournisseur ne remplacerait qu'un fichier, avec sorties toujours Zod-validées et sourcées.
-- **Documents sous scellé** — dépôt via URL présignée côté serveur, lecture via URL temporaire re-vérifiée ; les références en base sont des jetons opaques, jamais de clés en clair.
+- **Multi-tenant everywhere** — every procedure goes through `requireOrganization(userId, orgId, permission)`; every database query filters by `organizationId`.
+- **State machine** — a case's 15 statuses and their legal transitions live in `server/domain.ts`; no transition bypasses the graph.
+- **Approval chain** — an appeal is only sent to (simulated) submission after a versioned draft approved via the `case:approve` permission, with a UUID idempotency key.
+- **Pluggable AI** — routers call the `ai` singleton (`server/services/aiProvider.ts`), never the mock directly; a future provider would only swap one file, with outputs always Zod-validated and sourced.
+- **Sealed documents** — uploads via server-side presigned URLs, reads via re-verified temporary URLs; database references are opaque tokens, never clear-text keys.
 
-## 🔒 Sécurité
+## 🔒 Security
 
-L'authentification repose sur le socle OAuth du projet (cookie de session signé). Les durcissements en place :
+Authentication relies on the project's OAuth foundation (signed session cookie). Hardening in place:
 
-- **Limitation de débit** par groupe de routes et **same-origin enforcement** sur les requêtes non sûres (`server/_core/index.ts`).
-- **Cookies** `HttpOnly` + `SameSite=Lax` + `Secure` sur requête chiffrée.
-- **Traçabilité** — les mutations sensibles écrivent dans `auditLogs`, sans contenu clinique brut.
-- **Supply chain pnpm** — `minimumReleaseAge: 10080` (aucun paquet de moins de 7 jours), `trustPolicy: no-downgrade`, `blockExoticSubdeps`, overrides de sécurité et patch `wouter@3.7.1` dans `pnpm-workspace.yaml`.
-- **Audit documenté** — voir `SECURITY_AUDIT_2026-08-15.md` ; ses invariants sont à préserver sur toute modification auth / headers / stockage.
+- **Rate limiting** per route group and **same-origin enforcement** on unsafe requests (`server/_core/index.ts`).
+- **Cookies** `HttpOnly` + `SameSite=Lax` + `Secure` on encrypted requests.
+- **Traceability** — sensitive mutations write to `auditLogs`, without raw clinical content.
+- **pnpm supply chain** — `minimumReleaseAge: 10080` (no package younger than 7 days), `trustPolicy: no-downgrade`, `blockExoticSubdeps`, security overrides, and a `wouter@3.7.1` patch in `pnpm-workspace.yaml`.
+- **Documented audit** — see `SECURITY_AUDIT_2026-08-15.md`; its invariants must be preserved on any auth / headers / storage change.
 
-Avant un usage opérationnel restent à mener : fournisseur d'identité entreprise, véritable flux d'invitation, politiques de conservation, chiffrement de bout en bout des données sensibles et validation de l'architecture par les équipes conformité et sécurité.
+Before production use, remaining work includes: enterprise identity provider, a real invitation flow, retention policies, end-to-end encryption of sensitive data, and architecture validation by compliance and security teams.
 
-## 🌍 Langues, formats et liens partageables
+## 🌍 Languages, formats, and shareable links
 
-Interface disponible en **français**, **anglais** et **espagnol**. Résolution de la langue : paramètre d'URL (`?lang=fr`, `?lang=en`, `?lang=es`) → préférence locale → langue du navigateur. L'attribut `document.documentElement.lang` est synchronisé pour l'accessibilité.
+The interface is available in **French**, **English**, and **Spanish**. Language resolution: URL parameter (`?lang=fr`, `?lang=en`, `?lang=es`) → local preference → browser language. The `document.documentElement.lang` attribute is synchronized for accessibility.
 
-Les montants, dates et heures sont formatés selon la langue active et le **fuseau IANA de l'organisation** (validé côté serveur, journalisé). Les propriétaires et administrateurs disposent d'une interface éditoriale de traductions ; les overrides passent par des procédures protégées, tracent dans l'audit et sont poussés aux clients connectés via SSE. Dans la démonstration, les modifications locales restent une prévisualisation.
+Amounts, dates, and times are formatted according to the active language and the **organization's IANA timezone** (validated server-side, logged). Owners and admins have an editorial translation interface; overrides go through protected procedures, are traced in the audit log, and are pushed to connected clients via SSE. In the demo, local changes remain a preview.
 
-## 🗺️ Feuille de route
+## 🗺️ Roadmap
 
-- [ ] Fournisseur d'identité entreprise + invitations réelles
-- [ ] Persistance complète des dossiers et transitions (au-delà des données de démo)
-- [ ] Connecteurs serveurs pour l'IA, les payeurs et l'EDI — interfaces uniquement, sorties Zod sourcées
-- [ ] Conteneurisation (Dockerfile) et tests e2e
-- [ ] Tâches planifiées ré-exécutables sans doublon pour les relances et escalades
+- [ ] Enterprise identity provider + real invitations
+- [ ] Full persistence of cases and transitions (beyond demo data)
+- [ ] Server-side connectors for AI, payers, and EDI — interfaces only, sourced Zod outputs
+- [ ] Containerization (Dockerfile) and e2e tests
+- [ ] Re-runnable scheduled tasks without duplicates for reminders and escalations
 
-## 🤝 Contribution
+## 🤝 Contributing
 
-1. `pnpm install` puis travailler sur une branche.
-2. Chaîne de qualité avant toute PR : `pnpm check` → `pnpm test` → `pnpm build` (reproduite par la CI GitHub Actions).
-3. Toute nouvelle procédure Revora suit le motif existant : **gate de membership → validation Zod → journal d'audit**, avec une permission dédiée dans `server/domain.ts`.
-4. Les chaînes visibles passent par `t()` ; chaque clé est ajoutée aux trois catalogues.
+1. `pnpm install`, then work on a branch.
+2. Quality gate before any PR: `pnpm check` → `pnpm test` → `pnpm build` (reproduced by the GitHub Actions CI).
+3. Every new Revora procedure follows the existing pattern: **membership gate → Zod validation → audit log**, with a dedicated permission in `server/domain.ts`.
+4. User-facing strings go through `t()`; each key is added to all three catalogs.
 
-## 👤 Auteur
+## 👤 Author
 
 **Mohamed El Haddioui**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-profil-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohamed-el-haddioui-ba8ba8170/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-profile-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohamed-el-haddioui-ba8ba8170/)
 [![Portfolio](https://img.shields.io/badge/Portfolio-mohamedelhaddioui.netlify.app-1b7b79?logo=netlify&logoColor=white)](https://mohamedelhaddioui.netlify.app/)
 [![Email](https://img.shields.io/badge/Email-mohamedelhaddiouioffcile@gmail.com-D14836?logo=gmail&logoColor=white)](mailto:mohamedelhaddiouioffcile@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Revora--Health-10233e?logo=github&logoColor=white)](https://github.com/MOHAMED-EL-HADDIOUI/Revora-Health)
 
-## 📄 Licence
+## 📄 License
 
 MIT
 
@@ -139,5 +139,5 @@ MIT
 
 <p align="center">
   <img src="client/public/logo.svg" alt="Revora Health" width="48"><br>
-  <sub>Revora Health — prototype de démonstration. Aucune décision clinique, juridique ou soumission réelle n'est produite.</sub>
+  <sub>Revora Health — demonstration prototype. No clinical or legal decision, and no real submission, is produced.</sub>
 </p>
