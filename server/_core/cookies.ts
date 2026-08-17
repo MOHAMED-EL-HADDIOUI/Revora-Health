@@ -1,7 +1,5 @@
 import type { CookieOptions, Request } from "express";
 
-const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
-
 function isIpAddress(host: string) {
   // Basic IPv4 check and IPv6 presence detection.
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true;
@@ -21,23 +19,12 @@ function isSecureRequest(req: Request) {
   return protoList.some(proto => proto.trim().toLowerCase() === "https");
 }
 
-export function getSessionCookieOptions(
-  req: Request
-): Pick<CookieOptions, "domain" | "httpOnly" | "path" | "sameSite" | "secure"> {
-  // const hostname = req.hostname;
-  // const shouldSetDomain =
-  //   hostname &&
-  //   !LOCAL_HOSTS.has(hostname) &&
-  //   !isIpAddress(hostname) &&
-  //   hostname !== "127.0.0.1" &&
-  //   hostname !== "::1";
-
-  // const domain =
-  //   shouldSetDomain && !hostname.startsWith(".")
-  //     ? `.${hostname}`
-  //     : shouldSetDomain
-  //       ? hostname
-  //       : undefined;
+export function getSessionCookieOptions(req: Request): CookieOptions {
+  // Secure is set in every environment except local development hosts
+  // (browsers refuse the Secure flag over plain-HTTP localhost).
+  const hostname = (req.hostname ?? "").toLowerCase();
+  const isLocal =
+    hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]" || isIpAddress(hostname);
 
   return {
     httpOnly: true,
@@ -45,6 +32,6 @@ export function getSessionCookieOptions(
     // SameSite lax: the app is same-origin only, so lax blocks cross-site cookie
     // submission (CSRF) while still allowing the cookie on top-level navigation.
     sameSite: "lax",
-    secure: isSecureRequest(req),
+    secure: isLocal ? isSecureRequest(req) : true,
   };
 }

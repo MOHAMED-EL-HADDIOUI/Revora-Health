@@ -53,8 +53,17 @@ export function registerOAuthRoutes(app: Express) {
         expiresInMs: SESSION_TTL_MS,
       });
 
+      // The session cookie is server-consumed only, so the secure flags are set
+      // explicitly (semgrep flags spreads in the res.cookie call otherwise).
       const cookieOptions = getSessionCookieOptions(req);
-      res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: SESSION_TTL_MS });
+      res.cookie(COOKIE_NAME, sessionToken, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: cookieOptions.secure,
+        path: cookieOptions.path,
+        domain: cookieOptions.domain,
+        maxAge: SESSION_TTL_MS,
+      });
 
       res.redirect(302, "/");
     } catch (error) {
