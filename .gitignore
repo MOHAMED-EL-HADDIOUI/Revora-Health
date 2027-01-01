@@ -120,3 +120,5 @@ client/public/__manus__/version.json
 
 # Local security scan outputs
 semgrep-results*.json
+
+# Re-run security ignore-policy CI against the updated default branch.
