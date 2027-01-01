@@ -122,3 +122,5 @@ client/public/__manus__/version.json
 semgrep-results*.json
 
 # Re-run security ignore-policy CI against the updated default branch.
+
+# Revalidate environment ignore patterns against the updated default branch.
