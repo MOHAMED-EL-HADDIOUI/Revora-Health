@@ -7,12 +7,11 @@ dist/
 build/
 *.dist
 
-# Environment variables
+# Environment variables and local secrets
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+!.env.*.example
 
 # Claude Code local config — contains API tokens, never commit
 .claude/
@@ -121,3 +120,7 @@ client/public/__manus__/version.json
 
 # Local security scan outputs
 semgrep-results*.json
+
+# Re-run security ignore-policy CI against the updated default branch.
+
+# Revalidate environment ignore patterns against the updated default branch.
